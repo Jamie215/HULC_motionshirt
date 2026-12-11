@@ -21,6 +21,7 @@ redon.csv
 # ...except the tracked files that share those extensions:
 !tools/montage.example.json
 !tools/regress_cases/*.json
+!.claude/settings.json
 
 # The standalone app build (packaging/build_app.py)
 build/

@@ -62,6 +62,16 @@ The regression recordings are not in the repo. Without `--data` (or
   tags unless asked.
 - **Docs** are Markdown only. Don't add `.docx` or other generated copies.
 
+## Hooks and permissions (`.claude/settings.json`)
+
+- `.claude/hooks/guard-bash.sh` blocks `git push` to `main`, `git add -f`, and
+  commits that stage `.bin`, `.csv`, `.html`, `capture*/` or `regress_data/`
+  files. If it blocks a commit, unstage the file with
+  `git restore --staged <file>`.
+- `hulc-ms.py selftest`, `regress` and `validate` run without a permission
+  prompt.
+- `.gitignore` ignores `*.json`, with an exception for `.claude/settings.json`.
+
 ## Skills (`.claude/skills/`)
 
 - `analysis-change`: before/after regression run for changes under `tools/`.
