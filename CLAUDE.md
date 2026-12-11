@@ -46,8 +46,10 @@ The regression recordings are not in the repo. Without `--data` (or
   - optional `montage.json`
 
   The record layout appears in `firmware.ino`, `RECORD_SIZE` in
-  `tools/reconcile_nodes.py` and `tools/multinode_test.py`, and
-  `validate_capture.py`. Change them all together (`firmware-change` skill).
+  `tools/reconcile_nodes.py` and `tools/multinode_test.py`,
+  `validate_capture.py`, and the synthetic `.bin` writer in
+  `tools/analyze_session.py`. Change them all together (`firmware-change`
+  skill).
 - **Analysis changes:** run `regress` with real data before and after any change
   under `tools/` that can move a number, and report the difference
   (`analysis-change` skill).
