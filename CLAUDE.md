@@ -65,3 +65,4 @@ The regression recordings are not in the repo. Without `--data` (or
 - `analysis-change`: before/after regression run for changes under `tools/`.
 - `firmware-change`: firmware, BLE or capture-format changes, with flashing
   and bench-check steps for the user.
+- Firmware-only rules are in `firmware/CLAUDE.md`.
