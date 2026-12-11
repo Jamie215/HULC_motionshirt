@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python hulc-ms.py selftest:*)",
+      "Bash(python3 hulc-ms.py selftest:*)",
+      "Bash(python hulc-ms.py regress:*)",
+      "Bash(python3 hulc-ms.py regress:*)",
+      "Bash(python hulc-ms.py validate:*)",
+      "Bash(python3 hulc-ms.py validate:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-bash.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

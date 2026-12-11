@@ -46,10 +46,13 @@ The regression recordings are not in the repo. Without `--data` (or
   - optional `montage.json`
 
   The record layout appears in `firmware.ino`, `RECORD_SIZE` in
-  `tools/reconcile_nodes.py` and `tools/multinode_test.py`, and
-  `validate_capture.py`. Change them all together.
+  `tools/reconcile_nodes.py` and `tools/multinode_test.py`,
+  `validate_capture.py`, and the synthetic `.bin` writer in
+  `tools/analyze_session.py`. Change them all together (`firmware-change`
+  skill).
 - **Analysis changes:** run `regress` with real data before and after any change
-  under `tools/` that can move a number, and report the difference.
+  under `tools/` that can move a number, and report the difference
+  (`analysis-change` skill).
 - **Privacy:** never commit recordings or per-session outputs (`.bin`,
   `aligned.csv`, session `.json`, generated `.html`). They are git-ignored by
   design; don't override that. Subjects are IDs only (`S01`), never names.
@@ -58,3 +61,20 @@ The regression recordings are not in the repo. Without `--data` (or
 - **Releases:** `app.yml` builds and publishes on a `v*` tag. Don't tag or push
   tags unless asked.
 - **Docs** are Markdown only. Don't add `.docx` or other generated copies.
+
+## Hooks and permissions (`.claude/settings.json`)
+
+- `.claude/hooks/guard-bash.sh` blocks `git push` to `main`, `git add -f`, and
+  commits that stage `.bin`, `.csv`, `.html`, `capture*/` or `regress_data/`
+  files. If it blocks a commit, unstage the file with
+  `git restore --staged <file>`.
+- `hulc-ms.py selftest`, `regress` and `validate` run without a permission
+  prompt.
+- `.gitignore` ignores `*.json`, with an exception for `.claude/settings.json`.
+
+## Skills (`.claude/skills/`)
+
+- `analysis-change`: before/after regression run for changes under `tools/`.
+- `firmware-change`: firmware, BLE or capture-format changes, with flashing
+  and bench-check steps for the user.
+- Firmware-only rules are in `firmware/CLAUDE.md`.
