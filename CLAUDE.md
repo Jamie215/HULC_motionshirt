@@ -47,9 +47,10 @@ The regression recordings are not in the repo. Without `--data` (or
 
   The record layout appears in `firmware.ino`, `RECORD_SIZE` in
   `tools/reconcile_nodes.py` and `tools/multinode_test.py`, and
-  `validate_capture.py`. Change them all together.
+  `validate_capture.py`. Change them all together (`firmware-change` skill).
 - **Analysis changes:** run `regress` with real data before and after any change
-  under `tools/` that can move a number, and report the difference.
+  under `tools/` that can move a number, and report the difference
+  (`analysis-change` skill).
 - **Privacy:** never commit recordings or per-session outputs (`.bin`,
   `aligned.csv`, session `.json`, generated `.html`). They are git-ignored by
   design; don't override that. Subjects are IDs only (`S01`), never names.
@@ -58,3 +59,9 @@ The regression recordings are not in the repo. Without `--data` (or
 - **Releases:** `app.yml` builds and publishes on a `v*` tag. Don't tag or push
   tags unless asked.
 - **Docs** are Markdown only. Don't add `.docx` or other generated copies.
+
+## Skills (`.claude/skills/`)
+
+- `analysis-change`: before/after regression run for changes under `tools/`.
+- `firmware-change`: firmware, BLE or capture-format changes, with flashing
+  and bench-check steps for the user.
